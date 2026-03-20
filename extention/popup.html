@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 240px;
+      padding: 16px;
+      font-family: 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: white;
+    }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #16213e;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #2ecc71;
+      flex-shrink: 0;
+    }
+    .note {
+      font-size: 11px;
+      color: #666;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h3>🛡️ Phishing Blocker</h3>
+  <div class="status">
+    <div class="dot"></div>
+    <span>Protection is <strong>Active</strong></span>
+  </div>
+  <p class="note">Every URL you visit is checked against your trained <code>phishing_model.pkl</code> in real-time.</p>
+  <p class="note">Make sure your Flask app is running on <code>localhost:5000</code></p>
+</body>
+</html>

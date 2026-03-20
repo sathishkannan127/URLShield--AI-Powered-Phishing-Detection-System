@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phishing Site Blocked</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #16213e;
+      border: 2px solid #e74c3c;
+      border-radius: 16px;
+      padding: 48px 40px;
+      max-width: 580px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(231,76,60,0.3);
+    }
+    .icon { font-size: 72px; margin-bottom: 16px; }
+    h1 { color: #e74c3c; font-size: 30px; margin-bottom: 12px; }
+    p { color: #bbb; line-height: 1.6; margin-bottom: 10px; }
+    .url-box {
+      background: #0f3460;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 20px 0;
+      word-break: break-all;
+      font-size: 13px;
+      color: #e74c3c;
+      border: 1px solid #e74c3c44;
+    }
+    .label {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 12px 32px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #c0392b; }
+    .badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 4px 12px;
+      background: #e74c3c22;
+      border: 1px solid #e74c3c;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🛡️</div>
+    <h1>Phishing Site Blocked!</h1>
+    <p>Your ML model detected this URL as a <strong style="color:#e74c3c">phishing attempt</strong>.</p>
+    <p>This site may try to steal your passwords or personal information.</p>
+
+    <div class="url-box">
+      <div class="label">Blocked URL</div>
+      <div id="blocked-url">Loading...</div>
+    </div>
+
+    <a href="javascript:history.back()" class="btn">← Go Back to Safety</a>
+    <br>
+    <span class="badge">🤖 Detected by phishing_model.pkl</span>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const site = params.get('site');
+    document.getElementById('blocked-url').textContent =
+      site ? decodeURIComponent(site) : 'Unknown URL';
+  </script>
+</body>
+</html>
